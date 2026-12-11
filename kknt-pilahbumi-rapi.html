@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PilahBumi — KKNT Peduli Lingkungan</title>
+        <meta name="description" content="Prototipe website KKNT edukasi pemilahan sampah dan pemanfaatan maggot BSF.">
+        <style>
+            :root {
+                --bg: #edf2eb;
+                --surface: #f0f4ee;
+                --ink: #203d30;
+                --muted: #586d60;
+                --green: #327d56;
+                --deep: #225a40;
+                --mint: #cfe8c8;
+                --line: #dbe5d9;
+                --shadow: 9px 9px 23px #d6dfd3,-9px -9px 23px #fff;
+                --radius: 29px;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            html {
+                scroll-behavior: smooth;
+                scroll-padding-top: 92px;
+            }
+
+            body {
+                margin: 0;
+                background: var(--bg);
+                color: var(--ink);
+                font-family: 'Segoe UI',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+                line-height: 1.6;
+            }
+
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+
+            button {
+                font: inherit;
+            }
+
+            svg {
+                display: block;
+            }
+
+            h1,h2,h3,p {
+                margin: 0;
+            }
+
+            h1,h2,h3 {
+                letter-spacing: -.04em;
+                line-height: 1.13;
+            }
+
+            p {
+                color: var(--muted);
+            }
+
+            .wrap {
+                max-width: 1210px;
+                margin: auto;
+                padding: 0 38px;
+            }
+
+            .section {
+                padding: 85px 0;
+            }
+
+            .eyebrow {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 11px;
+                font-weight: 800;
+                letter-spacing: .13em;
+                text-transform: uppercase;
+                color: var(--green);
+            }
+
+            .eyebrow:before {
+                content: '';
+                height: 7px;
+                width: 7px;
+                border-radius: 50%;
+                background: #6ba96b;
+                box-shadow: 0 0 0 4px #dcebd6;
+            }
+
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 12px;
+                padding: 14px 23px;
+                border-radius: 17px;
+                font-weight: 750;
+                font-size: 14px;
+                min-height: 51px;
+                transition: transform .2s,box-shadow .2s;
+            }
+
+            .btn:hover {
+                transform: translateY(-3px);
+            }
+
+            .btn.primary {
+                background: #397f58;
+                color: white;
+                box-shadow: inset 3px 4px 9px #ffffff26,inset -4px -5px 10px #1b563e55,5px 7px 13px #aac3ad;
+            }
+
+            .btn.secondary {
+                background: var(--surface);
+                box-shadow: 6px 6px 13px #d4ddd1,-6px -6px 13px #fff;
+                color: var(--ink);
+            }
+
+            .btn svg {
+                width: 17px;
+                height: 17px;
+            }
+
+            .small {
+                font-size: 13px;
+            }
+
+            .header {
+                position: sticky;
+                top: 0;
+                z-index: 20;
+                background: #edf2ebed;
+                backdrop-filter: blur(18px);
+                border-bottom: 1px solid #dce5d9;
+            }
+
+            .nav {
+                height: 79px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 24px;
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 11px;
+                font-size: 23px;
+                font-weight: 850;
+                letter-spacing: -.06em;
+                line-height: 1.05;
+            }
+
+            .brand small {
+                display: block;
+                font-size: 9px;
+                font-weight: 700;
+                letter-spacing: .15em;
+                color: var(--muted);
+                margin-top: 6px;
+            }
+
+            .brand-icon {
+                width: 43px;
+                height: 43px;
+                border-radius: 15px;
+                background: #b9dfb0;
+                box-shadow: inset 3px 4px 7px #e4f4db,inset -4px -4px 8px #8ebc88,4px 5px 9px #c3d4bd;
+                display: grid;
+                place-items: center;
+            }
+
+            .brand-icon svg {
+                width: 26px;
+                height: 26px;
+            }
+
+            .navlinks {
+                display: flex;
+                gap: 31px;
+                align-items: center;
+                font-weight: 650;
+                font-size: 13px;
+                color: #52695b;
+            }
+
+            .navlinks a:hover,.navlinks a:focus-visible {
+                color: #225a40;
+            }
+
+            .navlinks a:first-child {
+                color: #225a40;
+            }
+
+            .nav .btn {
+                padding: 10px 16px;
+                min-height: 42px;
+                font-size: 12px;
+                border-radius: 13px;
+            }
+
+            .menu {
+                display: none;
+            }
+
+            .hero {
+                padding: 66px 0 51px;
+            }
+
+            .hero-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 45px;
+                align-items: center;
+            }
+
+            .hero h1 {
+                font-size: clamp(45px,5.8vw,79px);
+                font-weight: 850;
+                line-height: 1.045;
+                margin: 20px 0 23px;
+                letter-spacing: -.065em;
+            }
+
+            .hero h1 span {
+                color: #43875c;
+            }
+
+            .hero p {
+                font-size: 16px;
+                max-width: 470px;
+                line-height: 1.8;
+            }
+
+            .actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 15px;
+                margin-top: 30px;
+            }
+
+            .hero-note {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-top: 25px;
+                color: #5c7161;
+                font-size: 12px;
+                font-weight: 600;
+            }
+
+            .avatars {
+                display: flex;
+                align-items: center;
+            }
+
+            .avatars span {
+                height: 26px;
+                width: 26px;
+                border: 2px solid var(--bg);
+                border-radius: 50%;
+                display: grid;
+                place-items: center;
+                background: #c9e2c5;
+                font-size: 13px;
+                margin-left: -5px;
+            }
+
+            .avatars span:first-child {
+                margin: 0;
+            }
+
+            .avatars span:nth-child(2) {
+                background: #f0dcae;
+            }
+
+            .avatars span:nth-child(3) {
+                background: #c6dce8;
+            }
+
+            .hero-art {
+                position: relative;
+                min-width: 0;
+                isolation: isolate;
+                padding: 9px;
+            }
+
+            .art-panel {
+                border-radius: 45px;
+                background: radial-gradient(ellipse at 25% 15%,#e9f6db 0%,#d5eacb 55%,#bcd9b8 100%);
+                box-shadow: inset 8px 8px 20px #f8fff1a0,inset -9px -9px 21px #96b89265,10px 13px 27px #c6d6c1,-8px -8px 25px #fff;
+                overflow: hidden;
+                aspect-ratio: 1.13;
+                position: relative;
+            }
+
+            .art-panel>svg {
+                width: 100%;
+                height: 100%;
+            }
+
+            .art-label {
+                position: absolute;
+                left: 3px;
+                top: 37px;
+                padding: 12px 15px;
+                background: #f5faef;
+                border-radius: 16px;
+                box-shadow: 5px 7px 17px #7a9c7350,inset -3px -3px 7px #dfead9;
+                display: flex;
+                gap: 10px;
+                align-items: center;
+                transform: rotate(-4deg);
+            }
+
+            .art-label strong,.art-label small {
+                display: block;
+                line-height: 1.25;
+            }
+
+            .art-label strong {
+                font-size: 13px;
+            }
+
+            .art-label small {
+                font-size: 10px;
+                color: var(--muted);
+                margin-top: 4px;
+            }
+
+            .art-label .bubble {
+                height: 32px;
+                width: 32px;
+                border-radius: 12px;
+                display: grid;
+                place-items: center;
+                background: #d4ebc9;
+                color: var(--deep);
+                font-size: 19px;
+            }
+
+            .art-label.bottom {
+                left: auto;
+                right: -1px;
+                top: auto;
+                bottom: 35px;
+                transform: rotate(4deg);
+            }
+
+            .quick {
+                display: grid;
+                grid-template-columns: repeat(3,1fr);
+                border-radius: 24px;
+                box-shadow: inset 5px 5px 12px #d6dfd3,inset -5px -5px 12px #fff;
+                padding: 20px 25px;
+                margin-top: 35px;
+            }
+
+            .quick-item {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                padding: 4px 20px;
+            }
+
+            .quick-item+ .quick-item {
+                border-left: 1px solid #d3dfd1;
+            }
+
+            .quick-icon {
+                height: 48px;
+                width: 48px;
+                flex: none;
+                border-radius: 16px;
+                background: #e5eee0;
+                box-shadow: 4px 4px 8px #d0ddcc,-4px -4px 9px #fafff7;
+                display: grid;
+                place-items: center;
+                color: var(--green);
+            }
+
+            .quick-icon svg {
+                width: 24px;
+                height: 24px;
+            }
+
+            .quick-item b {
+                font-size: 14px;
+                display: block;
+            }
+
+            .quick-item small {
+                font-size: 11px;
+                color: var(--muted);
+                display: block;
+            }
+
+            .section-head {
+                display: flex;
+                align-items: end;
+                justify-content: space-between;
+                gap: 25px;
+                margin-bottom: 32px;
+            }
+
+            .section-head h2,.program h2,.steps h2 {
+                font-size: clamp(32px,4vw,49px);
+                font-weight: 820;
+                margin: 12px 0 0;
+                letter-spacing: -.055em;
+            }
+
+            .section-head p {
+                max-width: 380px;
+                font-size: 14px;
+            }
+
+            .cards {
+                display: grid;
+                grid-template-columns: repeat(3,1fr);
+                gap: 24px;
+            }
+
+            .waste {
+                padding: 18px 18px 22px;
+                border-radius: var(--radius);
+                background: var(--surface);
+                box-shadow: var(--shadow);
+                display: flex;
+                flex-direction: column;
+                transition: transform .2s;
+            }
+
+            .waste:hover {
+                transform: translateY(-5px);
+            }
+
+            .waste-art {
+                height: 166px;
+                border-radius: 22px;
+                overflow: hidden;
+                position: relative;
+                box-shadow: inset 5px 5px 12px #ffffff70,inset -5px -5px 12px #45604515;
+            }
+
+            .waste-art svg {
+                width: 100%;
+                height: 100%;
+            }
+
+            .organic .waste-art {
+                background: #d6eacb;
+            }
+
+            .recycle .waste-art {
+                background: #d8e7f0;
+            }
+
+            .hazard .waste-art {
+                background: #f1dfca;
+            }
+
+            .tag {
+                display: inline-flex;
+                border-radius: 20px;
+                padding: 4px 10px;
+                font-size: 10px;
+                font-weight: 800;
+                letter-spacing: .05em;
+                text-transform: uppercase;
+                align-self: flex-start;
+                margin: 19px 0 11px;
+                background: #dcebd7;
+                color: #386b43;
+            }
+
+            .recycle .tag {
+                background: #dce9f2;
+                color: #3b6b83;
+            }
+
+            .hazard .tag {
+                background: #f2e2d1;
+                color: #8c5432;
+            }
+
+            .waste h3 {
+                font-size: 23px;
+                margin-bottom: 9px;
+            }
+
+            .waste p {
+                font-size: 13px;
+                line-height: 1.65;
+                min-height: 43px;
+            }
+
+            .examples {
+                padding: 12px 0 0;
+                margin: 13px 0 0;
+                border-top: 1px solid #dce5d9;
+                display: flex;
+                gap: 6px;
+                flex-wrap: wrap;
+            }
+
+            .examples span {
+                padding: 4px 8px;
+                border-radius: 8px;
+                background: #e6ece3;
+                font-size: 11px;
+                color: #52665a;
+                font-weight: 650;
+            }
+
+            .waste details {
+                margin-top: 17px;
+                font-size: 13px;
+                color: var(--deep);
+            }
+
+            .waste summary {
+                cursor: pointer;
+                list-style: none;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                font-weight: 750;
+            }
+
+            .waste summary::-webkit-details-marker {
+                display: none;
+            }
+
+            .waste summary:after {
+                content: '+';
+                font-size: 19px;
+            }
+
+            .waste details[open] summary:after {
+                content: '−';
+            }
+
+            .waste details p {
+                margin-top: 8px;
+                min-height: auto;
+            }
+
+            .extra-note {
+                margin-top: 22px;
+                font-size: 13px;
+                padding: 13px 18px;
+                border-radius: 15px;
+                box-shadow: inset 4px 4px 8px #d9e2d6,inset -4px -4px 8px #fff;
+            }
+
+            .program-section {
+                padding: 38px 0 72px;
+            }
+
+            .program {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 42px;
+                padding: 30px;
+                align-items: center;
+                border-radius: 38px;
+                background: #dcebd4;
+                box-shadow: inset 7px 7px 18px #f4faef,inset -7px -7px 17px #bfd3b8,8px 10px 23px #d0dbcd;
+            }
+
+            .program-art {
+                border-radius: 27px;
+                overflow: hidden;
+                background: radial-gradient(ellipse at 45% 25%,#e8f3cf,#b8d49f);
+                box-shadow: inset 5px 5px 15px #f5f9df, inset -6px -6px 16px #91b27f66;
+                min-height: 315px;
+            }
+
+            .program-art svg {
+                width: 100%;
+                height: 100%;
+                min-height: 315px;
+            }
+
+            .program-content {
+                padding: 13px 14px 13px 0;
+            }
+
+            .program h2 {
+                margin-bottom: 18px;
+            }
+
+            .program p {
+                font-size: 14px;
+                line-height: 1.8;
+            }
+
+            .benefits {
+                display: grid;
+                gap: 11px;
+                margin: 21px 0 24px;
+            }
+
+            .benefit {
+                display: flex;
+                gap: 10px;
+                align-items: center;
+                font-size: 13px;
+                font-weight: 650;
+            }
+
+            .check {
+                display: grid;
+                place-items: center;
+                width: 23px;
+                height: 23px;
+                border-radius: 50%;
+                background: #c4e1b7;
+                color: #356c46;
+                box-shadow: inset 2px 2px 4px #e9f6e0,inset -2px -2px 4px #a5c99a;
+                font-weight: bold;
+            }
+
+            .steps {
+                padding-top: 15px;
+            }
+
+            .steps h2 {
+                text-align: center;
+            }
+
+            .steps .eyebrow {
+                display: flex;
+                justify-content: center;
+            }
+
+            .steps>p {
+                text-align: center;
+                margin: 13px 0 33px;
+                font-size: 14px;
+            }
+
+            .steps-grid {
+                display: grid;
+                grid-template-columns: repeat(3,1fr);
+                gap: 22px;
+            }
+
+            .step {
+                padding: 24px;
+                border-radius: 25px;
+                box-shadow: var(--shadow);
+                background: var(--surface);
+                position: relative;
+            }
+
+            .step .num {
+                width: 44px;
+                height: 44px;
+                border-radius: 15px;
+                background: #d6eacb;
+                display: grid;
+                place-items: center;
+                box-shadow: inset 3px 3px 7px #f3faee,inset -4px -4px 7px #b0cda7,3px 4px 8px #cbdac5;
+                font-weight: 850;
+                color: #39754b;
+                font-size: 18px;
+                margin-bottom: 18px;
+            }
+
+            .step h3 {
+                font-size: 21px;
+                margin-bottom: 8px;
+            }
+
+            .step p {
+                font-size: 13px;
+            }
+
+            .about {
+                padding-top: 28px;
+                padding-bottom: 85px;
+            }
+
+            .about-box {
+                border-radius: 29px;
+                box-shadow: var(--shadow);
+                padding: 35px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 30px;
+            }
+
+            .about-box h2 {
+                font-size: 30px;
+                margin: 10px 0;
+            }
+
+            .about-box p {
+                max-width: 650px;
+                font-size: 14px;
+            }
+
+            .footer {
+                border-top: 1px solid var(--line);
+                padding: 29px 0 32px;
+            }
+
+            .footer-inner {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 25px;
+            }
+
+            .footer p {
+                font-size: 11px;
+            }
+
+            .footer .brand {
+                font-size: 19px;
+            }
+
+            .footer .brand-icon {
+                width: 36px;
+                height: 36px;
+                border-radius: 12px;
+            }
+
+            .footer .brand-icon svg {
+                width: 22px;
+                height: 22px;
+            }
+
+            .footer .brand small {
+                font-size: 8px;
+            }
+
+            .footlinks {
+                display: flex;
+                gap: 19px;
+                font-size: 12px;
+                color: var(--muted);
+                font-weight: 600;
+            }
+
+            a:focus-visible,summary:focus-visible,button:focus-visible {
+                outline: 3px solid #43875c;
+                outline-offset: 4px;
+            }
+
+            @media(max-width:1000px) {
+                .wrap {
+                    padding: 0 28px;
+                }
+                .navlinks {
+                    gap: 18px;
+                }
+                .hero-grid {
+                    gap: 22px;
+                }
+                .hero h1 {
+                    font-size: clamp(43px,6.5vw,66px);
+                }
+                .quick-item {
+                    padding: 4px 12px;
+                }
+                .section {
+                    padding: 65px 0;
+                }
+                .program {
+                    gap: 25px;
+                }
+                .cards {
+                    gap: 17px;
+                }
+                .waste {
+                    padding: 14px;
+                }
+                .waste-art {
+                    height: 145px;
+                }
+            }
+
+            @media(max-width:760px) {
+                .wrap {
+                    padding: 0 20px;
+                }
+                .nav {
+                    height: 69px;
+                }
+                .header .nav>.btn {
+                    display: none;
+                }
+                .navlinks {
+                    display: none;
+                    position: absolute;
+                    top: 69px;
+                    left: 0;
+                    right: 0;
+                    background: #edf2eb;
+                    box-shadow: 0 8px 15px #c8d8c580;
+                    padding: 17px 24px;
+                    flex-direction: column;
+                    align-items: stretch;
+                    gap: 12px;
+                }
+                .navlinks.open {
+                    display: flex;
+                }
+                .navlinks a {
+                    padding: 8px;
+                }
+                .menu {
+                    display: grid;
+                    place-items: center;
+                    border: 0;
+                    background: var(--surface);
+                    color: var(--deep);
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 12px;
+                    box-shadow: 4px 4px 9px #d0dbcc,-4px -4px 9px white;
+                    cursor: pointer;
+                }
+                .hero {
+                    padding: 38px 0 22px;
+                }
+                .hero-grid {
+                    grid-template-columns: 1fr;
+                    gap: 28px;
+                }
+                .hero h1 {
+                    font-size: clamp(46px,10vw,68px);
+                }
+                .hero p {
+                    font-size: 15px;
+                }
+                .hero-art {
+                    max-width: 530px;
+                    width: 100%;
+                    margin: auto;
+                }
+                .quick {
+                    margin-top: 27px;
+                    grid-template-columns: 1fr;
+                    padding: 12px 16px;
+                }
+                .quick-item {
+                    padding: 12px 6px;
+                }
+                .quick-item+.quick-item {
+                    border-left: 0;
+                    border-top: 1px solid #d3dfd1;
+                }
+                .section-head {
+                    display: block;
+                }
+                .section-head p {
+                    margin-top: 12px;
+                }
+                .cards {
+                    grid-template-columns: 1fr;
+                    gap: 25px;
+                }
+                .waste {
+                    padding: 18px;
+                }
+                .waste-art {
+                    height: 190px;
+                }
+                .waste p {
+                    min-height: 0;
+                }
+                .program {
+                    grid-template-columns: 1fr;
+                    padding: 17px;
+                    gap: 16px;
+                }
+                .program-art,.program-art svg {
+                    min-height: 0;
+                }
+                .program-content {
+                    padding: 8px 8px 15px;
+                }
+                .steps-grid {
+                    grid-template-columns: 1fr;
+                }
+                .about-box {
+                    display: block;
+                    padding: 25px;
+                }
+                .about-box .btn {
+                    margin-top: 20px;
+                }
+                .footer-inner {
+                    flex-wrap: wrap;
+                }
+                .footlinks {
+                    flex-wrap: wrap;
+                }
+                .section {
+                    padding: 56px 0;
+                }
+                .program-section {
+                    padding: 20px 0 50px;
+                }
+                .steps {
+                    padding-top: 8px;
+                }
+                .about {
+                    padding-top: 0;
+                }
+                .art-label {
+                    top: 25px;
+                    left: 0;
+                    padding: 9px;
+                }
+                .art-label.bottom {
+                    bottom: 23px;
+                    right: 0;
+                }
+                .art-label strong {
+                    font-size: 11px;
+                }
+                .art-label small {
+                    font-size: 9px;
+                }
+            }
+
+            @media(prefers-reduced-motion:reduce) {
+                html {
+                    scroll-behavior: auto;
+                }
+                *,*::before,*::after {
+                    transition: none!important;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+            <defs>
+                <linearGradient id="gBin" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#b9e79f"/>
+                    <stop offset=".48" stop-color="#78b968"/>
+                    <stop offset="1" stop-color="#4e8c50"/>
+                </linearGradient>
+                <linearGradient id="bBin" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#b5dff2"/>
+                    <stop offset=".55" stop-color="#78b4d4"/>
+                    <stop offset="1" stop-color="#4e87a9"/>
+                </linearGradient>
+                <linearGradient id="yBin" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#f8dc9e"/>
+                    <stop offset=".55" stop-color="#e7b970"/>
+                    <stop offset="1" stop-color="#bb8242"/>
+                </linearGradient>
+                <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#c3e89d"/>
+                    <stop offset="1" stop-color="#5d9d53"/>
+                </linearGradient>
+                <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
+                    <stop stop-color="#987451"/>
+                    <stop offset="1" stop-color="#594332"/>
+                </linearGradient>
+                <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#fff3cb"/>
+                    <stop offset=".5" stop-color="#e3cb92"/>
+                    <stop offset="1" stop-color="#b69a60"/>
+                </linearGradient>
+                <filter id="drop" x="-50%" y="-50%" width="200%" height="200%">
+                    <feDropShadow dx="3" dy="7" stdDeviation="5" flood-color="#385b39" flood-opacity=".23"/>
+                </filter>
+                <symbol id="logo" viewBox="0 0 32 32">
+                    <path d="M7 23C2 13 12 6 26 5c1 13-5 23-15 22" fill="#397b4f"/>
+                    <path d="M7 26c4-6 9-11 16-17" fill="none" stroke="#d9efce" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M10 20l-1-6m7 0 6 1" fill="none" stroke="#d9efce" stroke-width="1.5" stroke-linecap="round"/>
+                </symbol>
+                <symbol id="arrow" viewBox="0 0 24 24">
+                    <path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </symbol>
+                <symbol id="book" viewBox="0 0 24 24">
+                    <path d="M12 6C9 3 5 4 3 5v14c3-2 6-2 9 0 3-2 6-2 9 0V5c-2-1-6-2-9 1zm0 0v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </symbol>
+                <symbol id="sprout" viewBox="0 0 24 24">
+                    <path d="M12 21v-9M12 15C4 15 3 9 3 6c7 0 9 4 9 9zm0-3c0-6 4-9 9-9 0 6-3 9-9 9zM8 21h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </symbol>
+                <symbol id="people" viewBox="0 0 24 24">
+                    <circle cx="9" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M3 20v-2a6 6 0 0112 0v2m2-16a3 3 0 010 6m5 10v-2a6 6 0 00-4-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </symbol>
+                <symbol id="bin" viewBox="0 0 150 200">
+                    <ellipse stroke="none" cx="75" cy="185" rx="66" ry="10" fill="#4d6b40" opacity=".15"/>
+                    <path stroke="none" d="M21 49h108l-9 116q-2 15-17 17H47q-15-2-17-17Z" fill="inherit"/>
+                    <path stroke="none" d="M25 52h15l8 112q1 8 9 11H45q-10-2-12-14Z" fill="#fff" opacity=".18"/>
+                    <path stroke="none" d="M117 54h12l-9 111q-2 15-17 17h-9q13-8 14-23Z" fill="#234323" opacity=".09"/>
+                    <rect stroke="none" x="16" y="37" width="118" height="24" rx="10" fill="inherit"/>
+                    <rect stroke="none" x="17" y="37" width="116" height="9" rx="4.5" fill="#fff" opacity=".30"/>
+                    <path d="M51 38v-8q0-7 7-7h34q7 0 7 7v8" fill="none" stroke="inherit" stroke-width="10" stroke-linejoin="round"/>
+                    <rect stroke="none" x="44" y="84" width="62" height="56" rx="15" fill="#fff" opacity=".25"/>
+                </symbol>
+                <symbol id="larva" viewBox="0 0 100 47">
+                    <path d="M9 28C10 7 34 4 52 11S82 31 92 20" fill="none" stroke="#8d7447" stroke-width="20" stroke-linecap="round"/>
+                    <path d="M9 25C10 4 34 1 52 8S82 28 92 17" fill="none" stroke="url(#cream)" stroke-width="19" stroke-linecap="round"/>
+                    <g fill="none" stroke="#ad9259" stroke-width="1.7" opacity=".65">
+                        <path d="M16 10l7 16M29 5l2 18M43 5l-3 18M56 10l-8 17M69 17l-9 15M83 21l-5 14"/>
+                    </g>
+                    <circle cx="7" cy="25" r="2.2" fill="#624b32"/>
+                </symbol>
+            </defs>
+        </svg>
+
+        <header class="header">
+            <div class="wrap nav">
+                <a class="brand" href="#beranda"><span class="brand-icon"><svg viewBox="0 0 32 32"><use href="#logo"/></svg></span><span>PilahBumi<small>KKNT · PEDULI LINGKUNGAN</small></span></a>
+                <nav id="navlinks" class="navlinks" aria-label="Navigasi utama">
+                    <a href="#beranda">Beranda</a>
+                    <a href="#edukasi">Edukasi Sampah</a>
+                    <a href="#program">Program Kerja</a>
+                    <a href="#tentang">Tentang Kami</a>
+                </nav>
+                <a class="btn primary" href="#edukasi">Mulai Belajar <svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a>
+                <button class="menu" aria-label="Buka menu" aria-expanded="false" aria-controls="navlinks"><svg width="23" height="23" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+            </div>
+        </header>
+
+        <main id="beranda">
+
+            <section class="hero">
+                <div class="wrap">
+                    <div class="hero-grid">
+                        <div>
+                            <span class="eyebrow">Gerakan kecil, dampak besar</span>
+                            <h1>Pilah sampah,<br> <span>rawat bumi.</span></h1>
+                            <p>Mulai kebiasaan baik dari rumah. Kenali jenis sampah, pelajari cara memilahnya, dan temukan bagaimana maggot dapat membantu mengolah sampah organik.</p>
+                            <div class="actions">
+                                <a class="btn primary" href="#edukasi">Belajar Pilah Sampah <svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a>
+                                <a class="btn secondary" href="#program">Lihat Program Kami</a>
+                            </div>
+                            <div class="hero-note"><div class="avatars" aria-hidden="true"><span>🌱</span><span>♻</span><span>💧</span></div> Bersama masyarakat, untuk lingkungan yang lebih baik.</div>
+                        </div>
+                        <div class="hero-art">
+                            <div class="art-panel">
+                                <svg viewBox="0 0 540 475" role="img" aria-label="Ilustrasi tiga tempat sampah berwarna hijau, biru dan kuning dengan tanaman">
+                                    <defs>
+                                        <radialGradient id="platform">
+                                            <stop stop-color="#edf7df"/>
+                                            <stop offset="1" stop-color="#a7c79b"/>
+                                        </radialGradient>
+                                        <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+                                            <stop stop-color="#cae0bc"/>
+                                            <stop offset="1" stop-color="#9fbe96"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <circle cx="276" cy="199" r="158" fill="#edf7de" opacity=".5"/>
+                                    <circle cx="276" cy="199" r="179" fill="none" stroke="#f2f9e9" stroke-width="1.4" stroke-dasharray="3 8"/>
+                                    <path d="M55 350Q269 264 485 350v23q-215 106-430 0Z" fill="url(#floor)"/>
+                                    <ellipse cx="270" cy="348" rx="215" ry="62" fill="url(#platform)"/>
+                                    <ellipse cx="270" cy="349" rx="171" ry="37" fill="#779d6d" opacity=".11"/>
+                                    <g filter="url(#drop)" transform="translate(61 157) rotate(-7 75 100)">
+                                        <use href="#bin" width="150" height="200" fill="url(#gBin)" stroke="url(#gBin)"/>
+                                        <path d="M58 126c-9-21 9-31 35-32 0 23-13 36-28 30m-9 9c10-14 17-22 29-31" fill="#edf8e7" stroke="#edf8e7" stroke-width="3" stroke-linecap="round"/>
+                                        <path d="M62 128l23-25" stroke="#73a86e" stroke-width="2.5" stroke-linecap="round"/>
+                                    </g>
+                                    <g filter="url(#drop)" transform="translate(190 119) scale(1.12)">
+                                        <use href="#bin" width="150" height="200" fill="url(#bBin)" stroke="url(#bBin)"/>
+                                        <g fill="none" stroke="#f1f9fd" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M59 103l9-15q3-5 7 0l11 18m-10-2 10 3 3-10M91 114l9 14q3 6-4 6H78m6-8-8 8 8 7M64 134H51q-6 0-3-6l11-18m-10 2 11-4 3 11"/>
+                                        </g>
+                                    </g>
+                                    <g filter="url(#drop)" transform="translate(343 157) rotate(7 75 100)">
+                                        <use href="#bin" width="150" height="200" fill="url(#yBin)" stroke="url(#yBin)"/>
+                                        <path d="M74 93q2-4 5 0l21 34q3 5-3 5H56q-6 0-3-5Z" fill="#fff2d6"/>
+                                        <path d="M76 105v12" stroke="#b48145" stroke-width="4" stroke-linecap="round"/>
+                                        <circle cx="76" cy="124" r="2.5" fill="#b48145"/>
+                                    </g>
+                                    <g transform="translate(49 276)" filter="url(#drop)">
+                                        <path d="M11 53h40l-6 34H17Z" fill="#a4b991"/>
+                                        <ellipse cx="31" cy="53" rx="20" ry="6" fill="#768f67"/>
+                                        <path d="M30 56C28 30 17 10 7 1m24 55C31 27 43 8 57 2m-25 50C20 32 5 31 0 33" fill="none" stroke="#649b57" stroke-width="3"/>
+                                        <path d="M27 36C5 36-2 16 3 5c21 3 32 16 24 31M34 34C34 12 48 3 65 3c-2 20-15 31-31 31M24 51C6 55-4 47-8 34c17-4 30 2 32 17" fill="url(#leaf)"/>
+                                    </g>
+                                    <g transform="translate(445 296)" filter="url(#drop)">
+                                        <path d="M5 29h41l-5 30H11Z" fill="#c8b28b"/>
+                                        <ellipse cx="25" cy="29" rx="20" ry="6" fill="#8b825e"/>
+                                        <path d="M25 30C8 16 8 1 14-9c14 8 19 20 11 39M26 29C27 9 43 0 56 2c-2 18-13 27-30 27" fill="url(#leaf)"/>
+                                    </g>
+                                    <g fill="#f7fff2" opacity=".9">
+                                        <path d="M128 78v20m-10-10h20" stroke="#f7fff2" stroke-width="3" stroke-linecap="round"/>
+                                        <path d="M427 92v14m-7-7h14" stroke="#f7fff2" stroke-width="3" stroke-linecap="round"/>
+                                        <circle cx="367" cy="63" r="4"/>
+                                        <circle cx="76" cy="143" r="3"/>
+                                        <circle cx="460" cy="150" r="4"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="art-label">
+                                <span class="bubble">♻</span>
+                                <span><strong>Mulai dari memilah</strong><small>Langkah pertama hari ini</small></span>
+                            </div>
+                            <div class="art-label bottom">
+                                <span class="bubble">🌿</span>
+                                <span><strong>Sampah jadi manfaat</strong><small>Untuk bumi yang lebih baik</small></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="quick">
+                        <div class="quick-item">
+                            <span class="quick-icon"><svg viewBox="0 0 24 24"><use href="#book"/></svg></span>
+                            <div>
+                                <b>Edukasi sederhana</b>
+                                <small>Mudah dipahami semua kalangan</small>
+                            </div>
+                        </div>
+                        <div class="quick-item">
+                            <span class="quick-icon"><svg viewBox="0 0 24 24"><use href="#sprout"/></svg></span>
+                            <div>
+                                <b>Pengolahan organik</b>
+                                <small>Pemanfaatan maggot BSF</small>
+                            </div>
+                        </div>
+                        <div class="quick-item">
+                            <span class="quick-icon"><svg viewBox="0 0 24 24"><use href="#people"/></svg></span>
+                            <div>
+                                <b>Gerakan bersama</b>
+                                <small>Mahasiswa dan masyarakat</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="edukasi">
+                <div class="wrap">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">01 / Edukasi lingkungan</span>
+                            <h2>Kenali sampahmu.</h2>
+                        </div>
+                        <p>Tidak semua sampah harus berakhir di tempat pembuangan. Memilah sejak awal membantu pengolahan yang lebih tepat.</p>
+                    </div>
+                    <div class="cards">
+                        <article class="waste organic">
+                            <div class="waste-art">
+                                <svg viewBox="0 0 300 166" aria-hidden="true">
+                                    <ellipse cx="150" cy="137" rx="91" ry="13" fill="#769568" opacity=".2"/>
+                                    <g filter="url(#drop)">
+                                        <path d="M117 111C79 77 106 31 177 28c10 49-10 92-49 90Z" fill="url(#leaf)"/>
+                                        <path d="M107 129q25-55 58-89M132 86l-18-14m30-5 22-4" fill="none" stroke="#4b8d4b" stroke-width="3" stroke-linecap="round"/>
+                                        <path d="M181 116c-13-29 1-49 23-47 9 1 14 8 17 8s9-6 18-2c26 13 3 63-17 60-6-1-8-5-13-5s-9 4-14 1-10-8-14-15Z" fill="#dc8d72"/>
+                                        <path d="M220 77q-5-15 4-22" fill="none" stroke="#725138" stroke-width="4" stroke-linecap="round"/>
+                                        <path d="M220 65q-1-15 18-17-1 15-18 17" fill="#73a75a"/>
+                                        <path d="M60 102q29 29 61 5-11 32-38 29-22-3-23-34Z" fill="#e8c86c"/>
+                                        <path d="M63 102q30 24 57 5" stroke="#f8e5a0" stroke-width="6" stroke-linecap="round" fill="none"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <span class="tag">Mudah terurai</span>
+                            <h3>Sampah Organik</h3>
+                            <p>Sampah dari bahan hayati yang dapat terurai, seperti sisa makanan dan tumbuhan.</p>
+                            <div class="examples">
+                                <span>Sisa nasi</span>
+                                <span>Kulit buah</span>
+                                <span>Sayuran</span>
+                            </div>
+                            <details>
+                                <summary>Cara mengolah</summary>
+                                <p>Pisahkan dari plastik dan bahan kimia. Sisa organik yang sesuai dapat diolah dengan kompos atau maggot BSF.</p>
+                            </details>
+                        </article>
+                        <article class="waste recycle">
+                            <div class="waste-art">
+                                <svg viewBox="0 0 300 166" aria-hidden="true">
+                                    <ellipse cx="150" cy="139" rx="91" ry="12" fill="#6a8ba2" opacity=".18"/>
+                                    <g filter="url(#drop)">
+                                        <g transform="rotate(-12 111 85)">
+                                            <rect x="86" y="25" width="35" height="16" rx="5" fill="#548ba7"/>
+                                            <path d="M87 41h33v15q21 9 21 28v42q0 12-12 12H77q-12 0-12-12V84q0-19 22-28Z" fill="url(#bBin)"/>
+                                            <rect x="67" y="86" width="72" height="31" rx="4" fill="#e9f4fa" opacity=".8"/>
+                                            <path d="M80 64q-6 9-6 18v42" stroke="#fff" opacity=".35" stroke-width="6" fill="none" stroke-linecap="round"/>
+                                        </g>
+                                        <g transform="rotate(10 190 92)">
+                                            <rect x="161" y="51" width="54" height="83" rx="11" fill="#c2b9aa"/>
+                                            <ellipse cx="188" cy="54" rx="26" ry="9" fill="#e5e1d9"/>
+                                            <ellipse cx="188" cy="54" rx="16" ry="4.5" fill="#9e9a91"/>
+                                            <path d="M170 70v50" stroke="#fff" stroke-width="5" opacity=".36" stroke-linecap="round"/>
+                                            <rect x="162" y="79" width="52" height="32" rx="3" fill="#87b6d0"/>
+                                        </g>
+                                        <path d="M121 119l44-13 35 16-44 17Z" fill="#e6d1a7"/>
+                                        <path d="M121 119v10l35 17v-7Zm35 20 44-17v10l-44 14Z" fill="#b59c73"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <span class="tag">Potensi daur ulang</span>
+                            <h3>Sampah Anorganik</h3>
+                            <p>Material seperti plastik, logam, dan kaca yang perlu dipilah sesuai jenis serta kondisi.</p>
+                            <div class="examples">
+                                <span>Botol plastik</span>
+                                <span>Kaleng</span>
+                                <span>Kaca</span>
+                            </div>
+                            <details>
+                                <summary>Cara mengolah</summary>
+                                <p>Bersihkan dan keringkan bahan yang dapat didaur ulang. Setorkan ke bank sampah atau pengelola yang menerima material tersebut.</p>
+                            </details>
+                        </article>
+                        <article class="waste hazard">
+                            <div class="waste-art">
+                                <svg viewBox="0 0 300 166" aria-hidden="true">
+                                    <ellipse cx="150" cy="139" rx="92" ry="13" fill="#a08a6b" opacity=".18"/>
+                                    <g filter="url(#drop)">
+                                        <g transform="rotate(-18 109 88)">
+                                            <rect x="81" y="36" width="49" height="100" rx="10" fill="#d5a16a"/>
+                                            <rect x="94" y="28" width="23" height="9" rx="3" fill="#a6a096"/>
+                                            <rect x="82" y="62" width="47" height="44" fill="#f5e3bf"/>
+                                            <path d="M105 69v15m-7-7h14m-14 19h14" stroke="#9c6c42" stroke-width="3" stroke-linecap="round"/>
+                                            <path d="M90 42v14m0 56v14" stroke="#fff" opacity=".35" stroke-width="5" stroke-linecap="round"/>
+                                        </g>
+                                        <g transform="rotate(12 196 83)">
+                                            <path d="M171 95c-19-13-24-36-13-53 13-21 45-22 61 0 13 19 5 42-13 55l-3 14h-29Z" fill="#f8e5b0"/>
+                                            <path d="M182 104l-4-37 11 11 12-11-5 37" stroke="#c5a266" stroke-width="2.5" fill="none"/>
+                                            <rect x="173" y="103" width="32" height="25" rx="6" fill="#aaa69d"/>
+                                            <path d="M175 110h28m-28 7h28" stroke="#797a74" stroke-width="2.5"/>
+                                            <path d="M177 42q-11 9-10 23" stroke="#fff" opacity=".65" stroke-width="5" stroke-linecap="round" fill="none"/>
+                                        </g>
+                                    </g>
+                                </svg>
+                            </div>
+                            <span class="tag">Penanganan khusus</span>
+                            <h3>Sampah B3 Rumah Tangga</h3>
+                            <p>Sampah yang mengandung bahan berbahaya dan perlu penanganan terpisah.</p>
+                            <div class="examples">
+                                <span>Baterai bekas</span>
+                                <span>Lampu tertentu</span>
+                                <span>Cat bekas</span>
+                            </div>
+                            <details>
+                                <summary>Cara menangani</summary>
+                                <p>Simpan terpisah dalam wadah aman, jangan dibakar atau dicampur dengan sampah organik, lalu serahkan ke fasilitas pengumpulan yang sesuai.</p>
+                            </details>
+                        </article>
+                    </div>
+                    <p class="extra-note"><strong>Jangan lupa sampah residu.</strong> Popok, tisu kotor, dan material lain yang tidak dapat diolah melalui jalur di atas perlu dipisahkan sesuai sistem pengumpulan setempat.</p>
+                </div>
+            </section>
+
+            <section class="program-section" id="program">
+                <div class="wrap">
+                    <div class="program">
+                        <div class="program-art">
+                            <svg viewBox="0 0 480 345" role="img" aria-label="Ilustrasi wadah budidaya maggot berisi sisa organik dan larva BSF">
+                                <ellipse cx="245" cy="285" rx="177" ry="32" fill="#72915b" opacity=".2"/>
+                                <circle cx="237" cy="144" r="115" fill="#f0f7dd" opacity=".45"/>
+                                <g filter="url(#drop)">
+                                    <path d="M71 155h338l-31 116q-4 17-22 17H124q-18 0-22-17Z" fill="#9aae78"/>
+                                    <path d="M79 161h21l26 108q3 12 18 18h-20q-18 0-22-17Z" fill="#e8efcb" opacity=".36"/>
+                                    <path d="M389 165h20l-31 106q-4 17-22 17h-19q18-9 20-23Z" fill="#627b49" opacity=".35"/>
+                                    <rect x="64" y="140" width="352" height="34" rx="16" fill="#b5c795"/>
+                                    <rect x="71" y="140" width="338" height="17" rx="8" fill="#dae6b9"/>
+                                    <ellipse cx="240" cy="149" rx="153" ry="33" fill="url(#soil)"/>
+                                    <path d="M108 149q32-19 48-13l25 7 28-19 34 15 30-15 28 12 22-5 48 16q-61 34-131 34t-132-32" fill="#9e8055" opacity=".55"/>
+                                    <g fill="#b7a16c">
+                                        <circle cx="155" cy="143" r="3"/>
+                                        <circle cx="201" cy="155" r="4"/>
+                                        <circle cx="291" cy="146" r="3"/>
+                                        <circle cx="332" cy="156" r="4"/>
+                                    </g>
+                                    <path d="M125 144q12-35 49-37-3 34-35 47Z" fill="url(#leaf)"/>
+                                    <path d="M132 148l34-34" stroke="#61934a" stroke-width="2"/>
+                                    <path d="M303 135q17-28 38-21l24 19-33 13Z" fill="#e4ae62"/>
+                                    <path d="M303 135l38-21 24 19" stroke="#f0d18e" stroke-width="4" fill="none"/>
+                                    <path d="M205 128q-16-16-6-27 10-10 25 0 16-13 28 0 7 14-9 28Z" fill="#c98362"/>
+                                    <use href="#larva" x="148" y="142" width="84" height="40" transform="rotate(8 190 162)"/>
+                                    <use href="#larva" x="232" y="129" width="83" height="39" transform="rotate(-14 274 149)"/>
+                                    <use href="#larva" x="276" y="151" width="78" height="37" transform="rotate(15 315 169)"/>
+                                    <rect x="185" y="202" width="110" height="48" rx="13" fill="#d9e6b9"/>
+                                    <text x="240" y="222" text-anchor="middle" font-size="12" font-weight="800" font-family="system-ui" fill="#527448">BIOKONVERSI</text>
+                                    <text x="240" y="239" text-anchor="middle" font-size="10" font-weight="650" font-family="system-ui" fill="#6d895b">MAGGOT BSF</text>
+                                </g>
+                                <g fill="#f8fbe9">
+                                    <path d="M106 60v18m-9-9h18M366 68v16m-8-8h16" stroke="#f8fbe9" stroke-width="3" stroke-linecap="round"/>
+                                    <circle cx="325" cy="45" r="3"/>
+                                    <circle cx="146" cy="80" r="3"/>
+                                </g>
+                                <g transform="translate(203 52)">
+                                    <ellipse cx="-9" cy="0" rx="18" ry="8" fill="#f2f8dc" opacity=".8" transform="rotate(-28)"/>
+                                    <ellipse cx="9" cy="0" rx="18" ry="8" fill="#f2f8dc" opacity=".8" transform="rotate(28)"/>
+                                    <ellipse cx="0" cy="3" rx="5" ry="15" fill="#536249"/>
+                                    <circle cx="0" cy="-11" r="5" fill="#536249"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="program-content">
+                            <span class="eyebrow">02 / Program kerja unggulan</span>
+                            <h2>Dari sisa makanan,<br>jadi sumber manfaat.</h2>
+                            <p>Maggot BSF (larva lalat tentara hitam) dapat mengurai bahan organik yang sesuai. Melalui program KKNT ini, kami ingin memperkenalkan pengolahan sampah organik yang lebih bermanfaat bagi masyarakat.</p>
+                            <div class="benefits">
+                                <div class="benefit"><span class="check">✓</span>Membantu mengurangi volume sampah organik</div>
+                                <div class="benefit"><span class="check">✓</span>Berpotensi menjadi bahan pakan setelah pengolahan yang tepat</div>
+                                <div class="benefit"><span class="check">✓</span>Mendorong pemanfaatan kembali sumber daya</div>
+                            </div>
+                            <a class="btn primary" href="#cara">Kenali Prosesnya <svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section steps" id="cara">
+                <div class="wrap">
+                    <span class="eyebrow">03 / Langkah sederhana</span>
+                    <h2>Mulai dari rumah.</h2>
+                    <p>Tiga kebiasaan kecil untuk mendukung pengelolaan sampah yang lebih baik.</p>
+                    <div class="steps-grid">
+                        <article class="step">
+                            <div class="num">01</div>
+                            <h3>Pilah dari sumbernya</h3>
+                            <p>Sediakan wadah terpisah untuk organik, anorganik, residu, serta sampah yang membutuhkan penanganan khusus.</p>
+                        </article>
+                        <article class="step">
+                            <div class="num">02</div>
+                            <h3>Siapkan sampah organik</h3>
+                            <p>Pisahkan sisa makanan yang sesuai untuk maggot dari plastik, bahan kimia, serta material yang tercemar.</p>
+                        </article>
+                        <article class="step">
+                            <div class="num">03</div>
+                            <h3>Olah dengan tepat</h3>
+                            <p>Salurkan bahan organik ke pengolahan maggot atau kompos, dan bahan daur ulang ke pengelola yang sesuai.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section about" id="tentang">
+                <div class="wrap">
+                    <div class="about-box">
+                        <div>
+                            <span class="eyebrow">04 / Tentang kami</span>
+                            <h2>Bergerak bersama masyarakat.</h2>
+                            <p>PilahBumi adalah konsep media edukasi dari tim KKNT untuk mendukung pemilahan sampah dan memperkenalkan pemanfaatan maggot. Identitas kelompok, lokasi pengabdian, dokumentasi, dan program lainnya akan ditambahkan setelah data resmi tersedia.</p>
+                        </div>
+                        <a class="btn secondary" href="#beranda">Kembali ke atas ↑</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="wrap footer-inner">
+                <a class="brand" href="#beranda"><span class="brand-icon"><svg viewBox="0 0 32 32"><use href="#logo"/></svg></span><span>PilahBumi<small>KKNT · PEDULI LINGKUNGAN</small></span></a>
+                <p>© 2026 PilahBumi · Prototipe website KKNT</p>
+                <div class="footlinks">
+                    <a href="#edukasi">Edukasi</a>
+                    <a href="#program">Program</a>
+                    <a href="#tentang">Tentang</a>
+                </div>
+            </div>
+        </footer>
+        <script>
+            const menu = document.querySelector('.menu'),
+                nav = document.querySelector('#navlinks');
+
+            menu.addEventListener('click', () => {
+                const open = nav.classList.toggle('open');
+                menu.setAttribute('aria-expanded', String(open));
+                menu.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+            });
+
+            nav.querySelectorAll('a').forEach(a => {
+                a.addEventListener('click', () => {
+                    nav.classList.remove('open');
+                    menu.setAttribute('aria-expanded', 'false');
+                    menu.setAttribute('aria-label', 'Buka menu');
+                });
+            });
+        </script>
+    </body>
+</html>
